@@ -1,0 +1,5 @@
+{
+  "name": "ascii-splash",
+  "owner": { "name": "zeetabit" },
+  "plugins": [{ "name": "ascii-splash", "source": "./" }]
+}

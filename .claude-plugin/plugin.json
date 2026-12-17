@@ -1,0 +1,51 @@
+{
+  "name": "ascii-splash",
+  "version": "0.3.0",
+  "description": "An animated ASCII scene (digital rain, snowfall, aurora, dusk) as Claude Code's welcome screen or full-window terminal background",
+  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "splash": {
+      "type": "string",
+      "title": "Splash",
+      "description": "The animated scene shown until the first prompt: matrix (digital rain), acropolis (Acropolis Hill Dusk), aurora (Aurora Cabin Snowfall), snowfall (Snowfall Valley), or random for a new pick each session.",
+      "default": "matrix",
+      "options": [
+        "matrix",
+        "acropolis",
+        "aurora",
+        "snowfall",
+        "random"
+      ]
+    },
+    "show": {
+      "type": "string",
+      "title": "Splash: show",
+      "description": "welcome: the scene shows until the first prompt. always: in fullscreen it stays as the window's background for the whole session, resumed sessions included; on the normal screen it still goes at the first prompt.",
+      "default": "welcome",
+      "options": [
+        "welcome",
+        "always"
+      ]
+    },
+    "backgroundBrightness": {
+      "type": "string",
+      "title": "Splash: background brightness",
+      "description": "How bright the scene is behind the transcript after the first prompt, with show set to always.",
+      "default": "30%",
+      "options": [
+        "10%",
+        "20%",
+        "30%",
+        "40%",
+        "50%"
+      ]
+    },
+    "pauseWhenUnfocused": {
+      "type": "boolean",
+      "title": "Splash: pause when unfocused",
+      "description": "Stop the splash animation while the terminal window is not focused; it resumes on focus.",
+      "default": true
+    }
+  }
+}
