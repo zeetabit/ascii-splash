@@ -18,6 +18,15 @@ Answer `y` to add the marketplace, then pick a scope. From a shell:
 claude plugin install ascii-splash --marketplace zeetabit/ascii-splash
 ```
 
+## Updating
+
+Claude Code does not update plugins from third-party marketplaces unless you turn it on. Either:
+
+- turn on auto-update once: `/plugin` → **Marketplaces** → `ascii-splash` → turn auto-update on. Claude Code then checks a while after the first message of a session (within about ten minutes) and installs a newer version; or
+- update by hand: `claude plugin update ascii-splash@ascii-splash`.
+
+A new version loads after `/reload-plugins` or at the next start. Updates follow the `version` in `.claude-plugin/plugin.json`, so each release raises it; the [releases page](https://github.com/zeetabit/ascii-splash/releases) lists what changed.
+
 ## What it shows
 
 An animated scene from [ascii-magic-art](https://github.com/kailashsr38/ascii-magic-art) (MIT) in the terminal from session start (or `/clear`) until the first prompt. In fullscreen a painted scene is a dimmed wallpaper between the startup text and the prompt, and a glyph piece is the whole window's background at 30% brightness under the text (dimmed toward black on a dark background, toward white on a light one, where a glyph piece also flips its lightness so its bright glyphs go dark; light or dark is the system's appearance, checked every 10 seconds while the art shows, else Claude's theme); on the main screen it sits in the band above the prompt. It redraws on resize. A resumed session with prompts shows nothing.
