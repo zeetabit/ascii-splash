@@ -29,6 +29,20 @@ The system's appearance is macOS's Dark Mode (`defaults read -g AppleInterfaceSt
 - A terminal session; the desktop app, VS Code and mobile show nothing.
 - Claude Code's fullscreen interface for the full-window background: `"tui": "fullscreen"` in `settings.json`. Without it, Claude Code runs on the normal terminal screen, which has no layer under the interface, and the art sits in the band above the prompt. There the splash asks about it at most once per Claude Code process: `Turn on fullscreen (recommended by mod)` writes `/tui fullscreen` into the prompt box, Enter to run it (a mod cannot change that setting itself; where the box cannot take it, a toast names the command), `Not now` asks again next time, `Don't ask again` is remembered.
 
+## What it runs and sends
+
+- **Network:** nothing. The mod makes no network calls and sends no data anywhere; the scenes are drawn from code in this repository.
+- **Programs:** one read-only command, only to read whether the system is in light or dark mode, run at session start and every 10 seconds while the art shows:
+  - macOS: `/usr/bin/defaults read -g AppleInterfaceStyle`
+  - Linux: `gsettings get org.gnome.desktop.interface color-scheme`
+  - Windows: `reg query HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize /v AppsUseLightTheme` (`reg.exe` under WSL)
+  
+  Each command is written out in full in `hooks/splash.ts`; on any other platform none runs.
+- **Stored data:** one value, the `Don't ask again` answer to the fullscreen offer, in the mod's own Claude Code plugin store.
+- **Hooks:** `session.start` reads Claude's theme, the system's appearance and the terminal focus; `prompt.submit` hides the welcome scene at the first prompt and passes the prompt on unchanged; `config.set` (theme only) and `state.set` (terminal focus only) repaint and pass the event on unchanged; `ui.render` draws the scene into the `Underlay` and `AbovePrompt` components only.
+- **Prompt box:** only when you pick `Turn on fullscreen (recommended by mod)` does it write `/tui fullscreen` into the prompt box; nothing runs until you press Enter.
+- **Development tools:** the Deno scripts in `tools/` are for building the icon and preview and measuring frame times; Claude Code never runs them.
+
 ## Choosing the splash
 
 `/config` → **Splash**: `matrix` (digital rain in the film's half-width katakana, digits and a few symbols, drawn by `hooks/rain.ts`, our own version of the vendored piece with its palette and drops that repaints only what moves; the default), `acropolis` (Acropolis Hill Dusk), `aurora` (Aurora Cabin Snowfall), `snowfall` (Snowfall Valley, drawn by `hooks/snow.ts`, our own version of the vendored piece that draws its mountains and pines once) or `random` (a new pick each time the mod loads). Stored in `settings.json` under `pluginConfigs.ascii-splash.options.splash`.
