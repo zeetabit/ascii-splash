@@ -2,6 +2,8 @@
 
 A Claude Code mod: an animated ASCII scene (digital rain, snowfall, aurora, dusk) as the welcome screen or the full-window terminal background.
 
+![The four scenes: digital rain, snowfall, aurora and acropolis](docs/preview.gif)
+
 ## Install
 
 At the prompt of a Claude Code terminal session:
@@ -57,6 +59,7 @@ Timings in `claude plugin test` follow the machine's load: one frame can take tw
 - `deno run --no-check --no-config --sloppy-imports --allow-read=/tmp --allow-write=/tmp tools/golden.ts record` before a renderer change and `… tools/golden.ts check` after it: the drawn frames must stay identical (the reference is kept in `/tmp`, too large for git).
 
 - `deno run --no-check --no-config --sloppy-imports --allow-write=/tmp tools/icon.ts [file] [time]`: writes the icon as an HTML page, a digital rain frame at `time` under a pixel `>_`; `.claude-plugin/icon.png` is its 1024×1024 headless Chrome screenshot (`--headless --hide-scrollbars --window-size=1024,1024 --screenshot=…`).
+- `deno run --no-check --no-config --sloppy-imports --allow-read --allow-write --allow-run tools/preview.ts [file] [chrome]`: renders `docs/preview.gif`, each scene for 2.5 seconds on a 120×34 terminal grid, through headless Chrome and `ffmpeg`.
 
 The test suite checks that `hooks/rain.ts` draws exactly what the vendored digital rain draws with the film glyphs, and `hooks/snow.ts` exactly what the vendored snowfall draws.
 
