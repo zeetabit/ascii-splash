@@ -1,8 +1,6 @@
 import { clamp, fbm, KEYS, noise2, rng, TAU } from './vendor/ascii-magic/lib/kit.js'
-import * as vendored from './vendor/ascii-magic/pieces/snowfall.js'
-import { blendHex, canvasCells, canvasStore, putCell, TILE_PHASE, tiledSizes, typedMeta, type Canvas, type Dim, type Renderer } from './splash'
-
-const meta = typedMeta(vendored.meta)
+import { meta } from './vendor/ascii-magic/pieces/snowfall.js'
+import { blendHex, canvasCells, canvasStore, putCell, TILE_PHASE, tiledSizes, type Canvas, type Dim, type Renderer } from './splash'
 
 const SKY = 0
 const MTN = 12

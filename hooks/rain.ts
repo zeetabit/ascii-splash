@@ -1,8 +1,6 @@
 import { rng } from './vendor/ascii-magic/lib/kit.js'
-import * as vendored from './vendor/ascii-magic/pieces/matrix-rain.js'
-import { blendHex, canvasCells, canvasStore, putCell, TILE_PHASE, tiledSizes, typedMeta, type Canvas, type Dim, type Renderer } from './splash'
-
-const meta = typedMeta(vendored.meta)
+import { meta } from './vendor/ascii-magic/pieces/matrix-rain.js'
+import { blendHex, canvasCells, canvasStore, putCell, TILE_PHASE, tiledSizes, type Canvas, type Dim, type Renderer } from './splash'
 
 export const FILM_GLYPHS = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔ0123456789:=*+Z'
 

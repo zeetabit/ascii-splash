@@ -3,7 +3,7 @@ import { expect, mock, test, type TestBody } from 'claude-code/testing'
 
 import { pickPiece, PIECES } from './piece'
 import { FILM_GLYPHS } from './rain'
-import { coverSize, dimFor, fitSize, FPS, NO_DIM, rendererFor, schemeFromGnomeColorScheme, schemeFromMacAppearance, schemeFromWindowsTheme, toCells, typedMeta, type Piece } from './splash'
+import { coverSize, dimFor, fitSize, FPS, NO_DIM, rendererFor, schemeFromGnomeColorScheme, schemeFromMacAppearance, schemeFromWindowsTheme, toCells, type Piece } from './splash'
 import * as vendoredRain from './vendor/ascii-magic/pieces/matrix-rain.js'
 import * as vendoredSnowfall from './vendor/ascii-magic/pieces/snowfall.js'
 
@@ -372,7 +372,7 @@ test('while the terminal is focused, or does not report focus, the background an
 const VENDORED_GLYPHS = '01ZXCVBNMASDFGHJKLQWERTYUIOP<>=+*:;|/\\[]{}#$%&7395'
 
 const vendoredFilmRain: Piece = {
-  meta: typedMeta(vendoredRain.meta),
+  meta: vendoredRain.meta,
   create: () => {
     const draw = vendoredRain.default()
 
@@ -398,7 +398,7 @@ test('our rain draws exactly what the vendored piece draws with the film glyphs,
 })
 
 test('our snowfall draws exactly what the vendored piece draws, at any size, dimming and time', { timeoutMs: 30_000 }, () => {
-  const [ours, vendored] = [rendererFor(pickPiece('snowfall', 0)), rendererFor({ meta: typedMeta(vendoredSnowfall.meta), create: vendoredSnowfall.default })]
+  const [ours, vendored] = [rendererFor(pickPiece('snowfall', 0)), rendererFor({ meta: vendoredSnowfall.meta, create: vendoredSnowfall.default })]
   const sizes = [{ columns: 100, rows: 40 }, { columns: 250, rows: 65 }, { columns: 37, rows: 9 }]
   const dims = [NO_DIM, dimFor('dark', 0.7), dimFor('light', 0.7)]
   const mismatches = sizes.flatMap(size =>

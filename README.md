@@ -42,7 +42,7 @@ The system's appearance is macOS's Dark Mode (`defaults read -g AppleInterfaceSt
 1. Pick a piece on https://www.ascii-magic.com/ascii.
    - `cell: "square"` in its `meta` (painted scenes): scaled and cropped to the window.
    - Anything else (glyph pieces such as the digital rain): drawn as its own characters and colours, tiled to fill the window.
-2. Copy `pieces/<slug>.js` from the repo into `hooks/vendor/ascii-magic/pieces/`, unmodified. `lib/` is already vendored whole.
+2. Copy `pieces/<slug>.js` from the repo into `hooks/vendor/ascii-magic/pieces/`, unmodified, and give it a `<slug>.d.ts` copied from one of the others. `lib/` is already vendored whole; `lib/kit.d.ts` declares only what our own renderers import from it.
 3. Add it to `PIECES` in `hooks/piece.ts` and its name to the `splash` field's `options` in `.claude-plugin/plugin.json`. For a painted scene, `keep` is the vertical band the fullscreen crop must never cut, as fractions of the scene height (`top` 0 is the top edge, `bottom` 1 the bottom edge); left out, the middle 65%.
 4. `claude plugin test .` from the mod folder: the vendored-pieces test fails for a piece that cannot be drawn, or whose warm frame (the median of several, after one warm-up frame) takes longer than the frame budget, `1000 / FPS` with `FPS` from `hooks/splash.ts`.
 5. A glyph piece over the budget gets its own renderer, as `hooks/rain.ts` and `hooks/snow.ts` do: draw what never moves once, paint each frame into typed arrays, and write cells through `putCell`, which re-encodes only the cells that changed. Before writing one, find where the frame time goes: in the vendored pieces it is mostly the `Grid` and string building, not the noise. Set it as the piece's `render` and add a test that it draws exactly what the vendored piece draws through the generic path, at several sizes, dimmings and times, with a `timeoutMs` long enough for the slow generic path.
@@ -55,6 +55,8 @@ Timings in `claude plugin test` follow the machine's load: one frame can take tw
 
 - `deno run --no-check --no-config --sloppy-imports tools/bench.ts`: time per frame, share of a core at 15 fps, bytes per frame and share of cells changed per frame, for every piece in the pane and in fullscreen, dark and light.
 - `deno run --no-check --no-config --sloppy-imports --allow-read=/tmp --allow-write=/tmp tools/golden.ts record` before a renderer change and `… tools/golden.ts check` after it: the drawn frames must stay identical (the reference is kept in `/tmp`, too large for git).
+
+- `deno run --no-check --no-config --sloppy-imports --allow-write=/tmp tools/icon.ts [file] [time]`: writes the icon as an HTML page, a digital rain frame at `time` under a pixel `>_`; `.claude-plugin/icon.png` is its 1024×1024 headless Chrome screenshot (`--headless --hide-scrollbars --window-size=1024,1024 --screenshot=…`).
 
 The test suite checks that `hooks/rain.ts` draws exactly what the vendored digital rain draws with the film glyphs, and `hooks/snow.ts` exactly what the vendored snowfall draws.
 

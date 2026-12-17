@@ -9,8 +9,6 @@ export type Piece = {
   render?: () => Renderer
 }
 
-export const typedMeta = (meta: Omit<PieceMeta, 'palette'> & { palette: object }): PieceMeta => ({ ...meta, palette: meta.palette as Record<string, string> })
-
 export type Keep = { top: number; bottom: number }
 
 export type Crop = { x: number; y: number; width: number; height: number }

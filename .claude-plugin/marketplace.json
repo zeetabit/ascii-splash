@@ -1,5 +1,6 @@
 {
   "name": "ascii-splash",
   "owner": { "name": "zeetabit" },
+  "description": "ascii-splash: an animated ASCII scene as Claude Code's welcome screen or terminal background",
   "plugins": [{ "name": "ascii-splash", "source": "./" }]
 }
