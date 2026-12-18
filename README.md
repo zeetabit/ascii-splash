@@ -58,7 +58,7 @@ The system's appearance is macOS's Dark Mode (`defaults read -g AppleInterfaceSt
 
 `/config` → **Splash: pause when unfocused** (on by default): the animation stops while the terminal window is not focused and resumes on focus. Off, it keeps running in the background. Stored under `pluginConfigs.ascii-splash.options.pauseWhenUnfocused`.
 
-`/config` → **Splash: show**: `welcome` (the default) shows the scene until the first prompt; `always` keeps it in fullscreen as the window's background for the whole session, resumed sessions included. On the normal screen there is no background layer, so `always` changes nothing there and the band still goes at the first prompt. Stored under `pluginConfigs.ascii-splash.options.show`.
+`/config` → **Splash: show**: `welcome` (the default) shows the scene until the first prompt; `always` keeps it in fullscreen as the window's background for the whole session, resumed sessions included. The welcome scene animates at 15 frames a second and the session background at 8, which cuts the CPU Claude Code spends redrawing it by about a third. On the normal screen there is no background layer, so `always` changes nothing there and the band still goes at the first prompt. Stored under `pluginConfigs.ascii-splash.options.show`.
 
 `/config` → **Splash: background brightness** (`10%` to `50%`, `30%` by default): how bright the scene is behind the transcript after the first prompt with **show** on `always`; a painted scene dims to it from its 50% welcome wallpaper. Stored under `pluginConfigs.ascii-splash.options.backgroundBrightness`.
 

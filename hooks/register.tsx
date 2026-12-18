@@ -12,7 +12,8 @@ const PROMPT_ROWS = 6
 const HEADER_ROWS = 10
 const WALLPAPER_DIM = 0.5
 const BACKGROUND_DIM = 0.7
-const MISSED_FRAMES_BEFORE_DROP = FPS * 5
+const BACKGROUND_FPS = 8
+const MISSED_FRAMES_BEFORE_DROP = BACKGROUND_FPS * 5
 const APPEARANCE_POLL_MS = 10000
 const FULLSCREEN_OFFER_KEY = 'fullscreenOffer'
 const NEVER_OFFER = 'never'
@@ -60,7 +61,8 @@ async function elapsed($: EngineInterface): Promise<number> {
 
 function schedule($: EngineInterface) {
   const shown = [...mounts.values()]
-  const fps = shown.length === 0 || isPaused() ? 0 : Math.min(FPS, renderer.fps)
+  const cap = shown.some(mount => mount.isWelcome) ? FPS : BACKGROUND_FPS
+  const fps = shown.length === 0 || isPaused() ? 0 : Math.min(cap, renderer.fps)
 
   if (fps === timerFps) {
     return

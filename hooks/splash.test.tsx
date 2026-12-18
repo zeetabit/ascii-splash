@@ -594,6 +594,16 @@ test('with show set to always, the session background sends no frames while the 
   expect(await sessionBackgroundBlits($, on, 'blurred')).toBe(0)
 })
 
-test('with show set to always, the session background animates while the terminal is focused', ALWAYS, async ($, on) => {
-  expect(await sessionBackgroundBlits($, on, 'focused')).toBeGreaterThanOrEqual(20)
+test('with show set to always, the session background animates at 8 frames a second while the terminal is focused', ALWAYS, async ($, on) => {
+  const blits = await sessionBackgroundBlits($, on, 'focused')
+
+  expect(blits).toBeGreaterThanOrEqual(15)
+  expect(blits).toBeLessThanOrEqual(17)
+})
+
+test('the welcome background animates at 15 frames a second', async ($, on) => {
+  const blits = await blitsWithFocus($, on, 'focused')
+
+  expect(blits).toBeGreaterThanOrEqual(29)
+  expect(blits).toBeLessThanOrEqual(31)
 })
