@@ -54,7 +54,7 @@ The system's appearance is macOS's Dark Mode (`defaults read -g AppleInterfaceSt
 
 ## Choosing the splash
 
-`/config` → **Splash**: `matrix` (digital rain in the film's half-width katakana, digits and a few symbols, drawn by `hooks/rain.ts`, our own version of the vendored piece with its palette and drops that repaints only what moves; the default), `acropolis` (Acropolis Hill Dusk), `aurora` (Aurora Cabin Snowfall), `snowfall` (Snowfall Valley, drawn by `hooks/snow.ts`, our own version of the vendored piece that draws its mountains and pines once) or `random` (a new pick each time the mod loads). Stored in `settings.json` under `pluginConfigs.ascii-splash.options.splash`.
+`/config` → **Splash**: `matrix` (digital rain in the film's half-width katakana, digits and a few symbols, drawn by `hooks/rain.ts`, our own version of the vendored piece with its palette and drops that paints one window-high strip of rain a frame and repeats it across the window, each copy with its columns shifted, and re-encodes only the cells that change; the default), `acropolis` (Acropolis Hill Dusk), `aurora` (Aurora Cabin Snowfall), `snowfall` (Snowfall Valley, drawn by `hooks/snow.ts`, our own version of the vendored piece that draws its mountains and pines once) or `random` (a new pick each time the mod loads). Stored in `settings.json` under `pluginConfigs.ascii-splash.options.splash`.
 
 `/config` → **Splash: pause when unfocused** (on by default): the animation stops while the terminal window is not focused and resumes on focus. Off, it keeps running in the background. Stored under `pluginConfigs.ascii-splash.options.pauseWhenUnfocused`.
 

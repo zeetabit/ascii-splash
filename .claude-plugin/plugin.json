@@ -1,6 +1,6 @@
 {
   "name": "ascii-splash",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "An animated ASCII scene (digital rain, snowfall, aurora, dusk) as Claude Code's welcome screen or full-window terminal background",
   "license": "MIT",
   "author": { "name": "zeetabit", "url": "https://github.com/zeetabit" },

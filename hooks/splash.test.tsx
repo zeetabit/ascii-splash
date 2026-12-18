@@ -2,7 +2,7 @@ import type { ConfigRow, SessionInfo } from 'claude-code'
 import { expect, mock, test, type TestBody } from 'claude-code/testing'
 
 import { pickPiece, PIECES } from './piece'
-import { FILM_GLYPHS } from './rain'
+import { FILM_GLYPHS, tileColumnAt } from './rain'
 import { coverSize, dimFor, fitSize, FPS, NO_DIM, rendererFor, schemeFromGnomeColorScheme, schemeFromMacAppearance, schemeFromWindowsTheme, toCells, type Piece } from './splash'
 import * as vendoredRain from './vendor/ascii-magic/pieces/matrix-rain.js'
 import * as vendoredSnowfall from './vendor/ascii-magic/pieces/snowfall.js'
@@ -386,15 +386,52 @@ const vendoredFilmRain: Piece = {
   },
 }
 
-test('our rain draws exactly what the vendored piece draws with the film glyphs, at any size, dimming and time', { timeoutMs: 30_000 }, () => {
-  const [ours, vendored] = [rendererFor(pickPiece('matrix', 0)), rendererFor(vendoredFilmRain)]
-  const sizes = [{ columns: 100, rows: 40 }, { columns: 250, rows: 65 }, { columns: 37, rows: 9 }]
-  const dims = [NO_DIM, dimFor('dark', 0.7), dimFor('light', 0.7)]
-  const mismatches = sizes.flatMap(size =>
-    dims.flatMap(dim => [0, 0.31, 1.7, 4.7, 19.9].filter(t => ours.cells(t, size, dim) !== vendored.cells(t, size, dim)).map(t => `${size.columns}x${size.rows} ${dim.toward}/${dim.amount} t=${t}`)),
-  )
+const RAIN_TIMES = [0, 0.31, 1.7, 4.7, 19.9]
+const RAIN_DIMS = [NO_DIM, dimFor('dark', 0.7), dimFor('light', 0.7)]
 
-  expect(mismatches).toEqual([])
+const rainMismatches = (piece: Piece, tile: ReturnType<typeof rendererFor>, sizes: { columns: number; rows: number }[]) => {
+  const ours = rendererFor(piece)
+
+  return sizes.flatMap(size =>
+    RAIN_DIMS.flatMap(dim =>
+      RAIN_TIMES.filter(t => {
+        const drawn = decode(ours.cells(t, size, dim))
+        const tileCells = decode(tile.cells(t, { columns: vendoredRain.meta.cols, rows: Math.max(vendoredRain.meta.rows, size.rows) }, dim))
+
+        return Array.from({ length: size.columns * size.rows }, (_, cell) => cell).some(cell => {
+          const source = (Math.floor(cell / size.columns) * vendoredRain.meta.cols + tileColumnAt(cell % size.columns)) * 3
+
+          return [0, 1, 2].some(word => drawn[cell * 3 + word] !== tileCells[source + word])
+        })
+      }).map(t => `${size.columns}x${size.rows} ${dim.toward}/${dim.amount} t=${t}`),
+    ),
+  )
+}
+
+test('in a window no taller than the vendored rain, every column of ours is a column of the vendored rain with the film glyphs', { timeoutMs: 30_000 }, () => {
+  const vendored = rendererFor(vendoredFilmRain)
+  const sizes = [{ columns: vendoredRain.meta.cols, rows: vendoredRain.meta.rows }, { columns: 250, rows: 30 }, { columns: 37, rows: 9 }]
+
+  expect(rainMismatches(pickPiece('matrix', 0), vendored, sizes)).toEqual([])
+})
+
+test('a taller window draws one window-high tile of rain and repeats it sideways, each copy with its columns shifted', { timeoutMs: 30_000 }, () => {
+  const tiles = rendererFor(pickPiece('matrix', 0))
+  const sizes = [{ columns: 250, rows: 65 }, { columns: 100, rows: 40 }]
+
+  expect(rainMismatches(pickPiece('matrix', 0), tiles, sizes)).toEqual([])
+})
+
+test('a taller window gets more drops per column, so the rain is no sparser than in the vendored height', () => {
+  const ours = rendererFor(pickPiece('matrix', 0))
+  const lit = (size: { columns: number; rows: number }) => {
+    const words = decode(ours.cells(19.9, size, NO_DIM))
+    const bright = Array.from({ length: size.columns * size.rows }, (_, cell) => words[cell * 3 + 1] ?? 0).filter(color => ((color >> 8) & 0xff) > 0x60)
+
+    return bright.length / (size.columns * size.rows)
+  }
+
+  expect(lit({ columns: 84, rows: 65 })).toBeGreaterThan(lit({ columns: 84, rows: 30 }) * 0.7)
 })
 
 test('our snowfall draws exactly what the vendored piece draws, at any size, dimming and time', { timeoutMs: 30_000 }, () => {

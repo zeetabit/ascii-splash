@@ -26,7 +26,7 @@ export const dimFor = (theme: unknown, amount: number): Dim => ({ amount, toward
 const MIN_COLUMNS = 24
 const MIN_KEPT_WIDTH = 0.65
 const DEFAULT_KEEP: Keep = { top: 0.175, bottom: 0.825 }
-const DEFAULT_COLOR = 0x01000000
+export const DEFAULT_COLOR = 0x01000000
 const UPPER_HALF = 0x2580
 const LOWER_HALF = 0x2584
 const SPACE = 0x20
