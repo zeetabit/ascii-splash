@@ -13,10 +13,11 @@ const FPS = 12
 const SECONDS_PER_SCENE = 2.5
 const SPEED = 0.3
 
-const run = async (command: string, args: string[]) => {
+const run = async (command: string, args: string[], output?: string) => {
   const { code, stderr } = await new Deno.Command(command, { args, stdout: 'null', stderr: 'piped' }).output()
+  const isWritten = output !== undefined && (await Deno.stat(output).catch(() => undefined))?.size
 
-  if (code !== 0) {
+  if (code !== 0 && !isWritten) {
     throw new Error(`${command} failed: ${new TextDecoder().decode(stderr)}`)
   }
 }
@@ -48,7 +49,7 @@ for (const scene of SCENES) {
   for (let frame = 0; frame < FPS * SECONDS_PER_SCENE; frame++) {
     const name = `${frames}/frame-${String(index++).padStart(3, '0')}`
     await Deno.writeTextFile(`${name}.html`, page(cellsToHtml(renderer.cells((frame / FPS) * SPEED, size, NO_DIM), grid), scene))
-    await run(chrome, ['--headless', '--disable-gpu', '--hide-scrollbars', `--window-size=${PAGE.width},${PAGE.height}`, `--screenshot=${name}.png`, `file://${name}.html`])
+    await run(chrome, ['--headless', '--disable-gpu', '--hide-scrollbars', `--user-data-dir=${frames}/profile`, `--window-size=${PAGE.width},${PAGE.height}`, `--screenshot=${name}.png`, `file://${name}.html`], `${name}.png`)
   }
 }
 
